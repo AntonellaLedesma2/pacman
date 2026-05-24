@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0a0a1a">
+  <title>PAC-WORLD</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-title">PAC-WORLD</div>
+  <div class="topbar-right">
+    <button class="icon-btn" id="themeBtn" type="button" title="Modo día/noche" aria-label="Tema">🌙</button>
+    <button class="icon-btn" id="lbBtn" type="button" title="Ranking" aria-label="Ranking">🏆</button>
+    <button class="icon-btn" id="settingsBtn" type="button" title="Ajustes" aria-label="Ajustes">⚙️</button>
+    <button class="icon-btn" id="homeBtn" type="button" title="Inicio" aria-label="Inicio">🏠</button>
+  </div>
+</header>
+
+<main>
+  <section class="screen active" id="screen-home">
+    <div class="home-inner">
+      <div class="logo-wrap">
+        <div class="logo-main">PAC-WORLD</div>
+        <div class="logo-sub">THE ULTIMATE EXPERIENCE</div>
+      </div>
+      <canvas id="homeCanvas" width="300" height="80" aria-hidden="true"></canvas>
+      <div class="home-actions">
+        <button class="home-btn" id="btn-play" type="button"><span>▶ UN JUGADOR</span></button>
+        <button class="home-btn accent-vs" id="btn-1v1" type="button"><span>⚔ 1 VS 1</span></button>
+        <button class="home-btn secondary" id="btn-lb-home" type="button"><span>🏆 RANKING</span></button>
+      </div>
+      <p class="home-hint">
+        <strong>1 vs 1:</strong> Jugador 1 con <kbd>WASD</kbd> · Jugador 2 con <kbd>←↑↓→</kbd><br>
+        En celular: controles táctiles a ambos lados
+      </p>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-players">
+    <h2 class="section-title">¿CUÁNTOS JUGADORES?</h2>
+    <div class="player-slots" id="playerSlots"></div>
+    <button class="add-player-btn" id="addPlayerBtn" type="button">+ AGREGAR JUGADOR (2 MÁX)</button>
+    <div class="nav-row">
+      <button class="home-btn secondary" id="backFromPlayers" type="button"><span>← ATRÁS</span></button>
+      <button class="home-btn" id="continueToChars" type="button"><span>CONTINUAR →</span></button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-chars">
+    <div class="flow-panel chars-flow">
+      <h2 class="section-title" id="charScreenTitle">ELEGÍ TU PERSONAJE</h2>
+      <div class="solo-name-block" id="soloNameBlock">
+        <label class="slot-label" for="soloNameInput">TU NOMBRE</label>
+        <input class="slot-name-input solo-name-input" id="soloNameInput" type="text" maxlength="10" value="JUGADOR 1" placeholder="NOMBRE...">
+      </div>
+      <div class="ghost-mode-bar">
+        <span class="ghost-mode-label">FANTASMAS EN EL JUEGO</span>
+        <div class="ghost-mode-btns">
+          <button type="button" class="ghost-mode-btn active" data-mode="normal">CLÁSICOS</button>
+          <button type="button" class="ghost-mode-btn" data-mode="special">FANTASMAS ESPECIALES</button>
+        </div>
+      </div>
+      <div class="chars-layout">
+        <div class="chars-main">
+          <div class="char-select-wrap">
+            <div class="chars-player-tabs" id="charTabs"></div>
+            <div class="chars-grid" id="charsGrid"></div>
+          </div>
+        </div>
+        <aside class="game-guide-card" aria-label="Guía de juego">
+          <h3 class="guide-title">📖 GUÍA DE JUEGO</h3>
+          <ul class="guide-list">
+            <li><strong>Moverte:</strong> comé los puntos del laberinto para sumar puntos.</li>
+            <li><strong>Pellets grandes:</strong> dejan a los fantasmas vulnerables un rato.</li>
+            <li><strong>Fantasmas asustados:</strong> comelos para +200 pts.</li>
+            <li><strong>Evitá</strong> a los fantasmas normales o perdés una vida.</li>
+            <li><strong>Objetivo:</strong> comer todos los puntos para pasar de nivel.</li>
+          </ul>
+          <div class="guide-controls" id="guideControlsSolo">
+            <p class="guide-subtitle">CONTROLES</p>
+            <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> o flechas para moverte</p>
+            <p class="guide-note">En celular: pad táctil en pantalla</p>
+          </div>
+          <div class="guide-controls guide-controls-vs" id="guideControlsVs" hidden>
+            <p class="guide-subtitle">1 VS 1</p>
+            <p><span class="guide-p1">J1</span> <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></p>
+            <p><span class="guide-p2">J2</span> <kbd>←</kbd><kbd>↑</kbd><kbd>↓</kbd><kbd>→</kbd></p>
+            <p class="guide-note">Celular: pads a izquierda y derecha</p>
+          </div>
+        </aside>
+      </div>
+      <div class="nav-row">
+        <button class="home-btn secondary" id="backFromChars" type="button"><span>← ATRÁS</span></button>
+        <button class="home-btn" id="startGame" type="button"><span>▶ EMPEZAR</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-vs">
+    <div class="flow-panel vs-flow">
+      <h2 class="section-title vs-title">⚔ ENFRENTAMIENTO</h2>
+      <div class="vs-names">
+        <span class="vs-name" id="vsPlayer1Name">JUGADOR 1</span>
+        <span class="vs-badge">VS</span>
+        <span class="vs-name" id="vsPlayer2Name">JUGADOR 2</span>
+      </div>
+      <div class="vs-image-wrap">
+        <img id="vsImage" class="vs-image" src="" alt="Enfrentamiento">
+        <div class="vs-fallback" id="vsFallback">
+          <div class="vs-fallback-player" id="vsFallbackP1"></div>
+          <span class="vs-fallback-vs">VS</span>
+          <div class="vs-fallback-player" id="vsFallbackP2"></div>
+        </div>
+      </div>
+      <p class="vs-hint" id="vsControlsHint">J1: WASD · J2: Flechas ←↑↓→</p>
+      <div class="nav-row">
+        <button class="home-btn secondary" id="backFromVs" type="button"><span>← ATRÁS</span></button>
+        <button class="home-btn accent-vs" id="confirmVs" type="button"><span>▶ ¡A JUGAR!</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-game">
+    <div class="game-header" id="gameHeader"></div>
+    <div class="canvas-wrap">
+      <canvas id="gameCanvas" width="700" height="775"></canvas>
+      <div class="overlay" id="gameOverlay" style="display:none;">
+        <h3 class="overlay-title" id="overlayTitle">LISTO?</h3>
+        <p class="overlay-sub" id="overlaySub"></p>
+        <button class="overlay-btn" id="overlayBtn" type="button">JUGAR</button>
+        <button class="overlay-btn ghost" id="overlayHome" type="button">INICIO</button>
+      </div>
+    </div>
+
+    <div class="mobile-controls-wrap" id="mobileControlsWrap">
+      <div class="joystick-zone" id="joystickZoneP1">
+        <span class="pad-label" id="joystickLabelP1">MOVER</span>
+        <div class="joystick" id="joystickP1" aria-label="Joystick jugador 1">
+          <div class="joystick-base"></div>
+          <div class="joystick-knob"></div>
+        </div>
+      </div>
+      <div class="joystick-zone joystick-zone-p2" id="joystickZoneP2">
+        <span class="pad-label">J2</span>
+        <div class="joystick" id="joystickP2" aria-label="Joystick jugador 2">
+          <div class="joystick-base"></div>
+          <div class="joystick-knob"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-lb">
+    <div class="flow-panel lb-flow">
+      <h2 class="section-title">🏆 RANKING GLOBAL</h2>
+      <div class="lb-scroll">
+        <table class="lb-table" id="lbTable">
+          <thead>
+            <tr><th>#</th><th>JUGADOR</th><th>PERSONAJE</th><th>PUNTOS</th><th>NIVEL</th></tr>
+          </thead>
+          <tbody id="lbBody"></tbody>
+        </table>
+      </div>
+      <button class="home-btn secondary" id="backFromLb" type="button"><span>← ATRÁS</span></button>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-settings">
+    <div class="flow-panel settings-flow">
+    <h2 class="section-title">⚙️ AJUSTES</h2>
+    <div class="setting-row">
+      <span class="setting-label">SONIDO</span>
+      <div class="toggle on" id="toggle-sound" role="switch" aria-checked="true"></div>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">MÚSICA</span>
+      <div class="toggle on" id="toggle-music" role="switch" aria-checked="true"></div>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">VELOCIDAD GHOSTS</span>
+      <input type="range" class="range-input" id="ghostSpeed" min="1" max="5" value="3">
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">MODO DÍA/NOCHE</span>
+      <div class="toggle" id="toggle-theme" role="switch" aria-checked="false"></div>
+    </div>
+    <div class="setting-row setting-row-ghost">
+      <span class="setting-label">FANTASMAS</span>
+      <div class="ghost-mode-btns ghost-mode-btns-settings">
+        <button type="button" class="ghost-mode-btn active" data-mode="normal">CLÁSICOS</button>
+        <button type="button" class="ghost-mode-btn" data-mode="special">ESPECIALES</button>
+      </div>
+    </div>
+    <button class="home-btn secondary" id="backFromSettings" type="button"><span>← ATRÁS</span></button>
+    </div>
+  </section>
+</main>
+
+<script src="/js/config.js"></script>
+<script src="/js/audio.js"></script>
+<script src="/js/render.js"></script>
+<script src="/js/engine.js"></script>
+<script src="/js/ui.js"></script>
+<script src="/js/input.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>
